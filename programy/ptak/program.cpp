@@ -21,6 +21,9 @@ class ptak: public program {
         int deviceIndexGamepad = -1;
         int deviceIndexAccelerometer = -1;
 
+        int poprzedniCzas = 0;
+        boolean glosnikGra = false;
+
         void drawBatterfly() {
             int channel = -1;
             int port = -1;
@@ -101,6 +104,9 @@ class ptak: public program {
             if (found) {
                 this->scores++;
                 this->scoresChanged = true;
+                glosnik1.zagrajNute(0);
+                this->glosnikGra = true;
+                this->poprzedniCzas = millis();
                 if (this->scores == STARS_COUNT) {
                     this->over = true;
                     endedAt = millis();
@@ -242,24 +248,25 @@ class ptak: public program {
         void updatePestki() {
             przestrzen & surface = przestrzenie[this->surfaceIndex];
             
-            int index = -1;
             if (
                 i2c.czujniki[this->deviceIndexGamepad]->shortPress && 
                 surface.pointerPort > 0 && 
                 (millis() - this->activatedTimestamp) > 1000
             ) {
-                for (int i=0; i<PESTKI_COUNT; i++) {
-                    if (this->pestki[i].timestamp == 0) {
+                int index = -1;
+                for (int i=0; i<PESTKI_COUNT && index == -1; i++)
+                    if (this->pestki[i].timestamp == 0)
                         index = i;
-                    }
-                }
-                if (index > -1) {
+                if (index != -1) {
                     this->pestki[index].timestamp = millis();
                     this->pestki[index].vectorX = this->vectorX * surface.orientationX;
                     this->pestki[index].vectorY = this->vectorY * surface.orientationY;
                     this->pestki[index].x = surface.pointerPositionX;
                     this->pestki[index].y = surface.pointerPositionY;
                     i2c.kanaly[surface.channel].porty[this->pestki[index].port].screen.needsRefresh = true;
+                    glosnik1.zagrajNute(3);
+                    this->glosnikGra = true;
+                    this->poprzedniCzas = millis();
                 }
             }
 
@@ -356,6 +363,10 @@ class ptak: public program {
             if (this->active) {
                 if (this->scoresChanged) {
                     i2c.kanaly[0].porty[1].screen.needsRefresh = true;
+                }
+                if (this->glosnikGra && millis() - this->poprzedniCzas > 100) {
+                    glosnik1.wycisz();
+                    this->glosnikGra = false;
                 }
             }
         }
