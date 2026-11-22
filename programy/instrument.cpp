@@ -18,13 +18,13 @@ class instrument: public program {
 						konkretnyPort.screen.needsRefresh = true;
 						if (odleglosc < 100) {
 							aktywnyPort = i;
-							glosnik1.zagrajNute(aktywnyPort);
+							glosnik.graj(aktywnyPort);
 						}
 					}
 				}
 
 				if (aktywnyPort == -1)
-					glosnik1.wycisz();
+					glosnik.wycisz();
 			}
 		}
 		
@@ -51,6 +51,6 @@ class instrument: public program {
 		}
 
 		void zamknij() {
-			glosnik1.wycisz();
+			glosnik.wycisz();
 		}
 };

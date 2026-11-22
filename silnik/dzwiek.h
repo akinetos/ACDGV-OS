@@ -4,7 +4,7 @@ class dzwiek {
     public:
         int oktawa4[8];
     
-    void zagrajNute(int i) {
+    void graj(int i) {
         tone(GLOSNIK_1, oktawa4[i]);
     }
 
