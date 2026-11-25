@@ -23,6 +23,7 @@ class ptak: public program {
 
         int poprzedniCzas = 0;
         boolean glosnikGra = false;
+        boolean przechylony = false;
 
         void drawBatterfly() {
             int channel = -1;
@@ -231,6 +232,7 @@ class ptak: public program {
             przestrzen & surface = przestrzenie[this->surfaceIndex];
             this->vectorX = i2c.czujniki[this->deviceIndexAccelerometer]->czytajLiczbe("x") * 10;
             this->vectorY = i2c.czujniki[this->deviceIndexAccelerometer]->czytajLiczbe("y") * 10;
+            this->przechylony = this->vectorX != 0 || this->vectorY != 0;
             i2c.kanaly[surface.channel].porty[surface.pointerPort].screen.needsRefresh = true;
         }
 
@@ -363,6 +365,11 @@ class ptak: public program {
             if (this->active) {
                 if (this->scoresChanged) {
                     i2c.kanaly[0].porty[1].screen.needsRefresh = true;
+                }
+                if (this->przechylony) {
+                    glosnik.graj(7);
+                    this->glosnikGra = true;
+                    this->poprzedniCzas = millis();
                 }
                 if (this->glosnikGra && millis() - this->poprzedniCzas > 100) {
                     glosnik.wycisz();
