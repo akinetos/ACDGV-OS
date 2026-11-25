@@ -1,19 +1,19 @@
-#define GLOSNIK_1 14
-
 class dzwiek {
     public:
         int oktawa4[8];
+        int pin = -1;
     
     void graj(int i) {
-        tone(GLOSNIK_1, oktawa4[i]);
+        tone(pin, oktawa4[i]);
     }
 
-    void inicjuj() {
-        pinMode(GLOSNIK_1, OUTPUT);
+    void inicjuj(int i) {
+        this->pin = i;
+        pinMode(pin, OUTPUT);
     }
 
     void wycisz() {
-        noTone(GLOSNIK_1);
+        noTone(pin);
     }
     
     dzwiek() {

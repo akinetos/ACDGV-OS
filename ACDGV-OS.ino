@@ -31,7 +31,7 @@ interfejs menu;
 void setup() {
   Serial.begin(9600);
 
-  glosniki[0].inicjuj();
+  glosniki[0].inicjuj(14);
 
   katalog::inicjuj();
 
