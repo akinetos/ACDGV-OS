@@ -1,5 +1,5 @@
 #include "silnik/dzwiek.h";
-dzwiek glosnik;
+dzwiek glosniki[2];
 
 #include "ArduinoJson.h";
 #include "silnik/piksel.h";
@@ -31,7 +31,7 @@ interfejs menu;
 void setup() {
   Serial.begin(9600);
 
-  glosnik.inicjuj();
+  glosniki[0].inicjuj();
 
   katalog::inicjuj();
 

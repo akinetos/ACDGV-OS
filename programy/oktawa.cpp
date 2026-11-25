@@ -16,13 +16,13 @@ class oktawa: public program {
         if (this->active) {
             if (millis() - this->poprzedniCzas >= this->nuta) {
                 this->nastepnaNuta();
-                glosnik.graj(indeksNuty);
+                glosniki[0].graj(indeksNuty);
                 this->poprzedniCzas = millis();
             }
         }
     }
 
     void zamknij() {
-        glosnik.wycisz();
+        glosniki[0].wycisz();
     }
 };

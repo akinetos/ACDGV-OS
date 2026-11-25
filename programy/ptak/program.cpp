@@ -105,7 +105,7 @@ class ptak: public program {
             if (found) {
                 this->scores++;
                 this->scoresChanged = true;
-                glosnik.graj(0);
+                glosniki[0].graj(0);
                 this->glosnikGra = true;
                 this->poprzedniCzas = millis();
                 if (this->scores == STARS_COUNT) {
@@ -266,7 +266,7 @@ class ptak: public program {
                     this->pestki[index].x = surface.pointerPositionX;
                     this->pestki[index].y = surface.pointerPositionY;
                     i2c.kanaly[surface.channel].porty[this->pestki[index].port].screen.needsRefresh = true;
-                    glosnik.graj(3);
+                    glosniki[0].graj(3);
                     this->glosnikGra = true;
                     this->poprzedniCzas = millis();
                 }
@@ -367,12 +367,12 @@ class ptak: public program {
                     i2c.kanaly[0].porty[1].screen.needsRefresh = true;
                 }
                 if (this->przechylony) {
-                    glosnik.graj(7);
+                    glosniki[0].graj(7);
                     this->glosnikGra = true;
                     this->poprzedniCzas = millis();
                 }
                 if (this->glosnikGra && millis() - this->poprzedniCzas > 100) {
-                    glosnik.wycisz();
+                    glosniki[0].wycisz();
                     this->glosnikGra = false;
                 }
             }
