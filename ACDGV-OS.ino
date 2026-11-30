@@ -32,6 +32,7 @@ void setup() {
   Serial.begin(9600);
 
   glosniki[0].inicjuj(14);
+  glosniki[1].inicjuj(12);
 
   katalog::inicjuj();
 
