@@ -1,6 +1,6 @@
 class instrument: public program {
   	public:
-		double odleglosci[8];
+		int odleglosci[8];
 
 		void inicjuj() {
 			this->initialised = true;
@@ -12,8 +12,11 @@ class instrument: public program {
 
 				for (int i=0; i<8; i++) {
 					port & konkretnyPort = i2c.kanaly[0].porty[i];
-					double odleglosc = konkretnyPort.czujniki[0]->czytajLiczbe("odleglosc");
-					if (odleglosc != 20 && odleglosc != this->odleglosci[i]) {
+					int odleglosc = konkretnyPort.czujniki[0]->czytajLiczbe("odleglosc");
+					if (odleglosc <= 20) odleglosc = this->odleglosci[i];
+					
+					int roznica = abs(odleglosc - this->odleglosci[i]);
+					if (roznica) {
 						this->odleglosci[i] = odleglosc;
 						konkretnyPort.screen.needsRefresh = true;
 						if (odleglosc < 100) {
@@ -33,14 +36,14 @@ class instrument: public program {
 				for (int i=0; i<8; i++) {
 					port & konkretnyPort = i2c.kanaly[0].porty[i];
 					if (konkretnyPort.screen.needsRefresh) {
-						double odleglosc = this->odleglosci[i];
+						int odleglosc = this->odleglosci[i];
 						if (odleglosc < 20) odleglosc = 20;
 						if (odleglosc > 128) odleglosc = 128;
-						for (int x=0; x<odleglosc; x+=2)
+						for (int x=0; x<odleglosc; x+=5)
 							konkretnyPort.screen.ssd1306.drawLine(x, 0, x, 31, SSD1306_WHITE);
 						for (int x=odleglosc-5; x<odleglosc; x++)
 							konkretnyPort.screen.ssd1306.drawLine(x, 0, x, 31, SSD1306_WHITE);
-						konkretnyPort.screen.printText((String)odleglosc);
+						//konkretnyPort.screen.printText((String)odleglosc);
 					}
 				}
 			}

@@ -50,6 +50,8 @@ void setup() {
     przestrzenie[i].inicjuj(konfiguracjaPrzestrzeni[i]);
 
   menu.inicjuj();
+
+  //agent.wykonaj("[uruchom,instrument]");
 }
 
 void loop() {
