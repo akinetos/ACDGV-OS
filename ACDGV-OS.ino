@@ -36,7 +36,7 @@ void setup() {
 
   katalog::inicjuj();
 
-  const String sciezkaKonfiguracjiPrzestrzeni = "/config/surfaces/8.json";
+  const String sciezkaKonfiguracjiPrzestrzeni = "/config/przestrzenie/8.json";
   JsonArray & konfiguracjaPrzestrzeni = katalog::laduj(sciezkaKonfiguracjiPrzestrzeni);
   const int liczbaKanalow = przestrzen::policzKanaly(konfiguracjaPrzestrzeni);
   
