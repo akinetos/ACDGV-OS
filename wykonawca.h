@@ -14,6 +14,7 @@
 #include "programy/bateria.cpp";
 #include "programy/kontakty.cpp";
 #include "programy/oktawa.cpp";
+#include "programy/latarka.cpp";
 
 class wykonawca {
     public:
@@ -55,6 +56,9 @@ class wykonawca {
                 }
                 if (programName == "oktawa") {
                     programy[indeksOstatniegoProgramu] = new oktawa();
+                }
+                if (programName == "latarka") {
+                    programy[indeksOstatniegoProgramu] = new latarka();
                 }
                 programIndex = indeksOstatniegoProgramu;
             }

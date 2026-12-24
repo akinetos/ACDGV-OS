@@ -10,8 +10,6 @@ class oktawa: public program {
             this->indeksNuty = 0;
     }
 
-    void inicjuj() {}
-
     void aktualizuj() {
         if (this->active) {
             if (millis() - this->poprzedniCzas >= this->nuta) {

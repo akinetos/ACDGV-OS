@@ -173,12 +173,6 @@ class Logo:public program {
 	int space = 4;
 	int pause2s = 0;
 	int direction = -1;
-
-    void inicjuj() {
-		this->initialised = true;
-	}
-
-	void aktualizuj() {}
 	
     void rysuj() {
 		/*
@@ -231,12 +225,6 @@ class Logo:public program {
 			}
 		}
     }
-
-	void activate() {
-		this->offsetY = 0;
-		this->active = true;
-		this->activatedTimestamp = millis();
-	}
 
   Logo() {
 	this->name = "logo";

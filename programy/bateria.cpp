@@ -1,6 +1,5 @@
 class Battery:public program {
     public:
-        void aktualizuj() {}
         
         void rysuj() {
             if (this->active) {

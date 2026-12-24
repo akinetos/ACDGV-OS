@@ -66,8 +66,6 @@ class kontrolery:public program {
       }
     }
 
-    void aktualizuj() {}
-
     void rysuj() {
       if (this->active) {
         for (int i=0; i<this->count; i++) {

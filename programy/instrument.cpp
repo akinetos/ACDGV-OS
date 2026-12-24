@@ -2,10 +2,6 @@ class instrument: public program {
   	public:
 		int odleglosci[8];
 
-		void inicjuj() {
-			this->initialised = true;
-		}
-
 		void aktualizuj() {
 			if (this->active) {
 				int aktywnyPort = -1;
