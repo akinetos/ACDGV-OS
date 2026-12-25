@@ -1,7 +1,8 @@
 ["menu",[[],
 	["gry",[[],
 		["ptak",[],["uruchom","ptak"]],
-		["grawitacja",[],["uruchom","grawitacja"]]
+		["grawitacja",[],["uruchom","grawitacja"]],
+		["szachy",[],["uruchom","szachy"]]
 	]],
 	["programy",[[],
 		["logo",[],["uruchom","logo"]],
@@ -34,18 +35,19 @@
 		["oktawa",[],["uruchom","oktawa"]]
 	]],
 	["narzedzia",[[],
-		["latarka",[],["uruchom","latarka"]]
+		["latarka",[],["uruchom","latarka"]],
+		["zegar",[],["uruchom","zegar"]]
 	]],
 	["ustawienia",[[],
-		["kontroler",[[],
-			["kablowy",[],["wykonaj","[kontroler,kablowy]"]],
-			["zintegrowany",[],["wykonaj","[kontroler,zintegrowany]"]]
+		["obraz",[[],
+			["jasny",[],["uruchom","ustawienia",11]],
+			["ciemny",[],["uruchom","ustawienia",12]]
 		]],
 		["dzwiek",[[],
-			["mono",[],["wykonaj","[dzwiek,mono]"]],
-			["stereo",[],["wykonaj","[dzwiek,stereo]"]]
+			["mono",[],["uruchom","ustawienia",21]],
+			["stereo",[],["uruchom","ustawienia",22]]
 		]]
-	]],
+	], ["uruchom","ustawienia"]],
 	["dzieci",[[],
 		["Amelia"],
 		["Igor"],
