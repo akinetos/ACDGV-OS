@@ -135,7 +135,7 @@ class interfejs {
                 this->address[i-1] = NULL;
                 this->changed = true;
               }
-              if (this->aktywnaWarstwa < programy[aktywnyProgram]->warstwaMenu) {
+              if (aktywnyProgram > -1 && this->aktywnaWarstwa < programy[aktywnyProgram]->warstwaMenu) {
                 agent.zamknijProgram();
               }
             }
@@ -188,10 +188,14 @@ class interfejs {
       if (surface.pointerPort == 0 && this->show && this->changed) {
         if (this->version == "8") {
           this->populate(element[1]);
-          JsonArray & komenda = element[2];
-          if (komenda.size()) {
-            int indeksProgramu = agent.wykonaj(komenda);
-            programy[indeksProgramu]->warstwaMenu = this->aktywnaWarstwa + 1;
+          Serial.println("-------------");
+          Serial.println(element.size());
+          if (element.size() > 2) {
+            JsonArray & komenda = element[2];
+            if (komenda.size()) {
+              int indeksProgramu = agent.wykonaj(komenda);
+              programy[indeksProgramu]->warstwaMenu = this->aktywnaWarstwa + 1;
+            }
           }
         } else {
           i2c.kanaly[0].porty[1].screen.populate(element[1]);
