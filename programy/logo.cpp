@@ -183,7 +183,7 @@ class Logo:public program {
 			for (int i=0; i<5; i++) {
 				screen.ssd1306.drawBitmap(this->offsetY + (32 + this->space) * i, 0, logo_ACDGV_32x32[i], 32, 32, SSD1306_WHITE);
 			}
-			screen.needsRefresh = true;
+			screen.przerysuj = true;
 			if (
 				(millis() - this->activatedTimestamp) > 2000 && 
 				(millis() - this->pause2s) > 2000
@@ -212,7 +212,7 @@ class Logo:public program {
 						for (int y=0; y<32; y+=yStep) {
 							channels[s8x1.channel].ports[p].screen.ssd1306.drawLine(x-1,y-1,x+128-1,y-1,SSD1306_WHITE);
 							channels[s8x1.channel].ports[p].screen.ssd1306.drawLine(x-1,y-1,x-1,y+32-1,SSD1306_WHITE);
-							channels[s8x1.channel].ports[p].screen.needsRefresh = true;
+							channels[s8x1.channel].ports[p].screen.przerysuj = true;
 						}
 					}
 				}
@@ -220,7 +220,7 @@ class Logo:public program {
 
 				for (int i=0; i<5; i++) {
 					i2c.kanaly[s8x1.channel].porty[i+1].screen.ssd1306.drawBitmap(32,0,logo_ACDGV_64x32[i],64,32,SSD1306_WHITE);
-					i2c.kanaly[s8x1.channel].porty[i+1].screen.needsRefresh = true;
+					i2c.kanaly[s8x1.channel].porty[i+1].screen.przerysuj = true;
 				}
 			}
 		}

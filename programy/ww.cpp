@@ -78,7 +78,7 @@ class VV:public program {
 
       for (int port=0; port<8; port++) {
         if (this->screensUpdated[port]) {
-          i2c.kanaly[0].porty[port].screen.needsRefresh = true;
+          i2c.kanaly[0].porty[port].screen.przerysuj = true;
         }
       }
 
@@ -93,7 +93,7 @@ class VV:public program {
         int port = (int)(this->points[i*2+1] / 32);
         if (port >=0) {
           if ((this->version == "3" && port < 3) || (this->version == "8" && port < 8)) {
-            i2c.kanaly[0].porty[port].screen.needsRefresh = true;
+            i2c.kanaly[0].porty[port].screen.przerysuj = true;
             this->screensUpdated[port] = true;
           }
         }
@@ -121,7 +121,7 @@ class VV:public program {
 
         this->compute();
 
-        i2c.kanaly[0].porty[0].screen.needsRefresh = true;
+        i2c.kanaly[0].porty[0].screen.przerysuj = true;
 
         if (this->deviceIndexNfc > -1 && this->option == 2) {
           i2c.czujniki[this->deviceIndexNfc]->writeString("action", "nfc read");
@@ -158,7 +158,7 @@ class VV:public program {
         }
 
         if (this->nfcTag != "") {
-          i2c.kanaly[0].porty[7].screen.needsRefresh = true;
+          i2c.kanaly[0].porty[7].screen.przerysuj = true;
         }
       }
     }

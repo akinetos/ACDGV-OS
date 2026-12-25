@@ -14,7 +14,7 @@ class instrument: public program {
 					int roznica = abs(odleglosc - this->odleglosci[i]);
 					if (roznica) {
 						this->odleglosci[i] = odleglosc;
-						konkretnyPort.screen.needsRefresh = true;
+						konkretnyPort.screen.przerysuj = true;
 						if (odleglosc < 100) {
 							aktywnyPort = i;
 							glosniki[0].graj(aktywnyPort);
@@ -31,7 +31,7 @@ class instrument: public program {
 			if (this->active) {
 				for (int i=0; i<8; i++) {
 					port & konkretnyPort = i2c.kanaly[0].porty[i];
-					if (konkretnyPort.screen.needsRefresh) {
+					if (konkretnyPort.screen.przerysuj) {
 						int odleglosc = this->odleglosci[i];
 						if (odleglosc < 20) odleglosc = 20;
 						if (odleglosc > 128) odleglosc = 128;

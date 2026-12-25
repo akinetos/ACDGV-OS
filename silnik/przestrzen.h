@@ -109,7 +109,7 @@ class przestrzen {
         this->pointerPositionY = (this->height-1);
       }
       this->pointerPort = (int)(this->pointerPositionX / this->screenWidth) + (int)(this->pointerPositionY / this->screenHeight) * this->screensPerRow;
-      i2c.kanaly[channel].porty[pointerPort].screen.needsRefresh = true;
+      i2c.kanaly[channel].porty[pointerPort].screen.przerysuj = true;
     }
 
     boolean pointerPortChanged() {
@@ -134,7 +134,7 @@ class przestrzen {
       for (int p=0; p<8; p++) {
         ekran & screen = i2c.kanaly[this->channel].porty[p].screen;
         screen.state = state;
-        screen.needsRefresh = true;
+        screen.przerysuj = true;
       }
       this->screensDisabled = state == "off";
     }
@@ -166,14 +166,14 @@ class przestrzen {
       screen.ssd1306.drawCircle(x, y - port * height, i, SSD1306_WHITE);
     }
     screen.ssd1306.drawCircle(x, y - port * height, r, SSD1306_BLACK);
-    screen.needsRefresh = true;
+    screen.przerysuj = true;
     return port;
   }
 
   void czysc() {
     for (int i=0; i<8; i++) {
       ekran & screen = i2c.kanaly[this->channel].porty[i].screen;
-      if (screen.needsRefresh) {
+      if (screen.przerysuj) {
         screen.clear();
       }
     }
@@ -220,14 +220,14 @@ class przestrzen {
 
   void refreshScreens() {
     for (int i=0; i<8; i++) {
-      i2c.kanaly[channel].porty[i].screen.needsRefresh = true;
+      i2c.kanaly[channel].porty[i].screen.przerysuj = true;
     }
   }
 
   void display() {
     for (int i=0; i<8; i++) {
       if (i2c.kanaly[channel].porty[i].screen.connected) {
-        if (i2c.kanaly[channel].porty[i].screen.needsRefresh) {
+        if (i2c.kanaly[channel].porty[i].screen.przerysuj) {
           i2c.activate(channel, i);
           i2c.kanaly[channel].porty[i].screen.tick();
         }
@@ -250,7 +250,7 @@ class przestrzen {
       128, 64,
       SSD1306_WHITE
     );
-    i2c.kanaly[channel].porty[port].screen.needsRefresh = true;
+    i2c.kanaly[channel].porty[port].screen.przerysuj = true;
   }
 
   boolean getPixel(int x, int y) {

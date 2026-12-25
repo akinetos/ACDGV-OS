@@ -15,12 +15,12 @@ class serce: public program {
                     channels[surface->channel].ports[0].screen.heading = (String)hrs.rate;
                     channels[surface->channel].ports[0].screen.clear();
                     channels[surface->channel].ports[0].screen.printHeading();
-                    channels[surface->channel].ports[0].screen.needsRefresh = true;
+                    channels[surface->channel].ports[0].screen.przerysuj = true;
 
                     channels[surface->channel].ports[1].screen.heading = (String)hrs.temperature;
                     channels[surface->channel].ports[1].screen.clear();
                     channels[surface->channel].ports[1].screen.printHeading();
-                    channels[surface->channel].ports[1].screen.needsRefresh = true;
+                    channels[surface->channel].ports[1].screen.przerysuj = true;
                 }
             }
             */

@@ -145,8 +145,8 @@ class Contacts:public program {
 	int offsetY = 0;
 
 	void aktualizuj() {
-		i2c.kanaly[0].porty[1].screen.needsRefresh = true;
-		i2c.kanaly[0].porty[2].screen.needsRefresh = true;
+		i2c.kanaly[0].porty[1].screen.przerysuj = true;
+		i2c.kanaly[0].porty[2].screen.przerysuj = true;
 	}
 
     void rysuj() {

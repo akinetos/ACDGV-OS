@@ -7,7 +7,7 @@ class ekran: public czujnik {
     Adafruit_SSD1306 ssd1306 = Adafruit_SSD1306(128, 64, &Wire, -1);
     int width = 128;
     int height = 32;
-    boolean needsRefresh = false;
+    boolean przerysuj = false;
     String type;
     boolean showLines = false;
     
@@ -103,7 +103,7 @@ class ekran: public czujnik {
       }
 
       if (this->connected) {
-        this->needsRefresh = true;
+        this->przerysuj = true;
       }
     }
 
@@ -187,7 +187,7 @@ class ekran: public czujnik {
         this->sh1106.setTextColor(SH110X_WHITE);
         this->sh1106.print(this->heading);
       }
-      this->needsRefresh = true;
+      this->przerysuj = true;
     }
 
     void drawCloseButton() {
@@ -203,7 +203,7 @@ class ekran: public czujnik {
         }
         this->ssd1306.print("x");
       }
-      this->needsRefresh = true;
+      this->przerysuj = true;
     }
 
     void printLargestText(String message) {
@@ -223,7 +223,7 @@ class ekran: public czujnik {
       if (this->textScroll < this->textScrollLimit) {
         this->textScroll = 0;
       }
-      this->needsRefresh = true;
+      this->przerysuj = true;
     }
 
     void printText(String message) {
@@ -243,7 +243,7 @@ class ekran: public czujnik {
       if (this->textScroll < this->textScrollLimit) {
         this->textScroll = 0;
       }
-      this->needsRefresh = true;
+      this->przerysuj = true;
     }
 
     void drawMenuPath(String path, int cursorX, int cursorY) {
@@ -305,7 +305,7 @@ class ekran: public czujnik {
         this->textScroll = 0;
       }
       
-      this->needsRefresh = true;
+      this->przerysuj = true;
     }
 
     void drawMenuAddress(String address) {
@@ -344,17 +344,17 @@ class ekran: public czujnik {
 
     void drawRectangle(int x, int y) {
       this->ssd1306.fillRect(x, y, 128, 2, SSD1306_WHITE);
-      this->needsRefresh = true;
+      this->przerysuj = true;
     }
 
     void drawPoint(int x, int y) {
       this->ssd1306.drawPixel(x, y, SSD1306_WHITE);
-      this->needsRefresh = true;
+      this->przerysuj = true;
     }
 
     void drawLine(int x1, int y1, int x2, int y2) {
       this->ssd1306.drawLine(x1, y1, x2, y2, SSD1306_WHITE);
-      this->needsRefresh = true;
+      this->przerysuj = true;
     }
 
     void setTextSize() {
@@ -423,7 +423,7 @@ class ekran: public czujnik {
           }
         }
 
-        this->needsRefresh = true;
+        this->przerysuj = true;
       }
     }
 
@@ -446,7 +446,7 @@ class ekran: public czujnik {
           }
         }
 
-        this->needsRefresh = true;
+        this->przerysuj = true;
       }
     }
 
@@ -457,7 +457,7 @@ class ekran: public czujnik {
       if (this->type == "ssd1306") {
         this->ssd1306.display();
       }
-      this->needsRefresh = false;
+      this->przerysuj = false;
     }
 
     void setBackground() {
@@ -505,7 +505,7 @@ class ekran: public czujnik {
       if (this->type == "ssd1306") {
         this->ssd1306.clearDisplay();
       }
-      this->needsRefresh = true;
+      this->przerysuj = true;
     }
 
     boolean isWhite(int16_t x, int16_t y) {
@@ -532,7 +532,7 @@ class ekran: public czujnik {
     void blink() {
       this->background = 2;
       this->nextBackground = 1;
-      this->needsRefresh = true;
+      this->przerysuj = true;
     }
 
     void populate (JsonArray & list) {
@@ -550,7 +550,7 @@ class ekran: public czujnik {
           this->lineScrollWidth[i] = 0;
         }
         this->offsetY = 0;
-        this->needsRefresh = true;
+        this->przerysuj = true;
       } else {
         this->hasOptions = false;
         this->optionsCount = 0;
@@ -570,7 +570,7 @@ class ekran: public czujnik {
 
     void resetLineHovered() {
       this->lineHovered = -1;
-      this->needsRefresh = true;
+      this->przerysuj = true;
     }
     
   ekran(String type) { //sh1106 or ssd1306

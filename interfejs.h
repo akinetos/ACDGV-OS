@@ -116,7 +116,7 @@ class interfejs {
       ekran & screen = i2c.kanaly[0].porty[0].screen;
 
       if (screen.textScroll != 0) {
-        screen.needsRefresh = true;
+        screen.przerysuj = true;
       }
 
       if (this->deviceIndexGamepad > -1) {

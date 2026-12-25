@@ -146,7 +146,7 @@ class ptak: public program {
                     owoc & star = this->stars[s];
                     star.x = star.originalX + i2c.czujniki[this->deviceIndexAccelerometer]->czytajLiczbe("x") * 100;
                     star.y = star.originalY + i2c.czujniki[this->deviceIndexAccelerometer]->czytajLiczbe("y") * 100;
-                    i2c.kanaly[surface.channel].porty[star.port].screen.needsRefresh = true;
+                    i2c.kanaly[surface.channel].porty[star.port].screen.przerysuj = true;
                 }
             }
         }
@@ -223,7 +223,7 @@ class ptak: public program {
                     );
                 }
 
-                p07.screen.needsRefresh = true;
+                p07.screen.przerysuj = true;
             }
             */
         }
@@ -233,13 +233,13 @@ class ptak: public program {
             this->vectorX = i2c.czujniki[this->deviceIndexAccelerometer]->czytajLiczbe("x") * 10;
             this->vectorY = i2c.czujniki[this->deviceIndexAccelerometer]->czytajLiczbe("y") * 10;
             this->przechylony = this->vectorX != 0 || this->vectorY != 0;
-            i2c.kanaly[surface.channel].porty[surface.pointerPort].screen.needsRefresh = true;
+            i2c.kanaly[surface.channel].porty[surface.pointerPort].screen.przerysuj = true;
         }
 
         void updatePointer() {
             przestrzen & surface = przestrzenie[this->surfaceIndex];
             if (surface.pointerPortChanged()) {
-                i2c.kanaly[surface.channel].porty[surface.pointerPreviousPort].screen.needsRefresh = true;
+                i2c.kanaly[surface.channel].porty[surface.pointerPreviousPort].screen.przerysuj = true;
             }
             if (surface.pointerPositionY < 0) {
                 surface.pointerPositionY = 0;
@@ -265,7 +265,7 @@ class ptak: public program {
                     this->pestki[index].vectorY = this->vectorY * surface.orientationY;
                     this->pestki[index].x = surface.pointerPositionX;
                     this->pestki[index].y = surface.pointerPositionY;
-                    i2c.kanaly[surface.channel].porty[this->pestki[index].port].screen.needsRefresh = true;
+                    i2c.kanaly[surface.channel].porty[this->pestki[index].port].screen.przerysuj = true;
                     glosniki[0].graj(3);
                     this->glosnikGra = true;
                     this->poprzedniCzas = millis();
@@ -280,7 +280,7 @@ class ptak: public program {
                     if (!(this->pestki[i].x >= 0 && this->pestki[i].x < 128 && this->pestki[i].y >= 0 && this->pestki[i].y < 256 && t <= 4)) {
                         this->pestki[i].timestamp = 0;
                     }
-                    i2c.kanaly[surface.channel].porty[this->pestki[i].port].screen.needsRefresh = true;
+                    i2c.kanaly[surface.channel].porty[this->pestki[i].port].screen.przerysuj = true;
                 }
             }
         }
@@ -364,7 +364,7 @@ class ptak: public program {
         void aktualizuj() {
             if (this->active) {
                 if (this->scoresChanged) {
-                    i2c.kanaly[0].porty[1].screen.needsRefresh = true;
+                    i2c.kanaly[0].porty[1].screen.przerysuj = true;
                 }
                 if (this->przechylony) {
                     glosniki[0].graj(7);

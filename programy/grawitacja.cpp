@@ -70,7 +70,7 @@ class Gravity:public program {
           }
 
           this->port = (int)(this->y / 32);
-          i2c.kanaly[0].porty[port].screen.needsRefresh = true;
+          i2c.kanaly[0].porty[port].screen.przerysuj = true;
           i2c.kanaly[0].porty[7].screen.clear();
         }
       }
