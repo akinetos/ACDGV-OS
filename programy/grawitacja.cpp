@@ -11,6 +11,7 @@ class Gravity:public program {
 
       int port = -1;
       int promien = 15;
+      int previousPort = -1;
 
       int gestureTimestamp = 0;
       String gestureDirection = "";
@@ -71,6 +72,12 @@ class Gravity:public program {
 
           this->port = (int)(this->y / 32);
           i2c.kanaly[0].porty[port].screen.przerysuj = true;
+
+          if (this->port != this->previousPort) {
+            if (this->previousPort != -1)
+              i2c.kanaly[0].porty[previousPort].screen.przerysuj = true;
+            this->previousPort = this->port;
+          }
         }
       }
 
