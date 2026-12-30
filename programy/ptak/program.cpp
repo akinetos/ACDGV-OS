@@ -261,8 +261,8 @@ class ptak: public program {
                         index = i;
                 if (index != -1) {
                     this->pestki[index].timestamp = millis();
-                    this->pestki[index].vectorX = this->vectorX * surface.orientationX;
-                    this->pestki[index].vectorY = this->vectorY * surface.orientationY;
+                    this->pestki[index].vectorX = this->vectorX * surface.orientationX * 3;
+                    this->pestki[index].vectorY = this->vectorY * surface.orientationY * 3;
                     this->pestki[index].x = surface.pointerPositionX;
                     this->pestki[index].y = surface.pointerPositionY;
                     i2c.kanaly[surface.channel].porty[this->pestki[index].port].screen.przerysuj = true;

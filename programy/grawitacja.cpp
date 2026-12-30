@@ -20,7 +20,7 @@ class Gravity:public program {
 
       void aktualizuj() {
         if (this->active) {
-          int speed = (this->option + 1) * 10;
+          int speed = 30;//(this->option + 1) * 10;
           int tiltX = 0;
           int tiltY = 0;
 
@@ -71,7 +71,6 @@ class Gravity:public program {
 
           this->port = (int)(this->y / 32);
           i2c.kanaly[0].porty[port].screen.przerysuj = true;
-          i2c.kanaly[0].porty[7].screen.clear();
         }
       }
 
