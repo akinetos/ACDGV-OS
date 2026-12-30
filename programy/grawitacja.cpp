@@ -10,7 +10,6 @@ class Gravity:public program {
       int bounceY = 0;
 
       int port = -1;
-      int previousPort = -1;
       int promien = 15;
 
       int gestureTimestamp = 0;
@@ -88,11 +87,6 @@ class Gravity:public program {
       void rysuj() {
         if (this->active) {
           przestrzen & surface = przestrzenie[0];
-          if (this->port != this->previousPort) {
-            if (this->previousPort != -1)
-              i2c.kanaly[surface.channel].porty[this->previousPort].screen.clear();
-            this->previousPort = this->port;
-          }
           surface.drawCircle(this->x, this->y, this->promien);
         }
       }

@@ -51,6 +51,7 @@ void setup() {
 
   menu.inicjuj();
 
+  //agent.wykonaj("[uruchom,logo]");
   //agent.wykonaj("[uruchom,instrument]");
 }
 
