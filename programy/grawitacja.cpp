@@ -11,6 +11,7 @@ class Gravity:public program {
 
       int port = -1;
       int previousPort = -1;
+      int promien = 15;
 
       int gestureTimestamp = 0;
       String gestureDirection = "";
@@ -57,13 +58,13 @@ class Gravity:public program {
             this->y += tiltY;
           }
 
-          if (this->x < 0 || this->x > this->maxX) {
+          if (this->x - this->promien < 0 || this->x + this->promien > this->maxX) {
             if (this->x < 0) this->x = 0;
             if (this->x > this->maxX) this->x = this->maxX;
             this->bounceX = -tiltX;
           }
 
-          if (this->y < 0 || this->y > this->maxY) {
+          if (this->y - this->promien < 0 || this->y + this->promien > this->maxY) {
             if (this->y < 0) this->y = 0;
             if (this->y > this->maxY) this->y = this->maxY;
             this->bounceY = -tiltY;
@@ -92,7 +93,7 @@ class Gravity:public program {
               i2c.kanaly[surface.channel].porty[this->previousPort].screen.clear();
             this->previousPort = this->port;
           }
-          surface.drawCircle(this->x, this->y, 20);
+          surface.drawCircle(this->x, this->y, this->promien);
         }
       }
 

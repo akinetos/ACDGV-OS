@@ -162,10 +162,7 @@ class przestrzen {
     int height = 32;
     int port = (int)(y / height);
     ekran & screen = i2c.kanaly[this->channel].porty[port].screen;
-    for (int i=2; i<r; i++) {
-      screen.ssd1306.drawCircle(x, y - port * height, i, SSD1306_WHITE);
-    }
-    screen.ssd1306.drawCircle(x, y - port * height, r, SSD1306_BLACK);
+    screen.ssd1306.drawCircle(x, y - port * height, r, SSD1306_WHITE);
     screen.przerysuj = true;
     return port;
   }
