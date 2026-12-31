@@ -17,17 +17,17 @@ class Gravity:public program {
       String gestureDirection = "";
       String version = "8";
 
-      int deviceIndexAccelerometer = -1;
+      int indeksCzujnikaNachylenia = -1;
 
       void aktualizuj() {
         if (this->active) {
-          int speed = 30;//(this->option + 1) * 10;
+          int precyzja = 40;
           int tiltX = 0;
           int tiltY = 0;
 
-          if (this->deviceIndexAccelerometer > -1) {
-            tiltX -= (int)(i2c.czujniki[this->deviceIndexAccelerometer]->czytajLiczbe("x") * speed);
-            tiltY += (int)(i2c.czujniki[this->deviceIndexAccelerometer]->czytajLiczbe("y") * speed);
+          if (this->indeksCzujnikaNachylenia > -1) {
+            tiltX -= (int)(i2c.czujniki[this->indeksCzujnikaNachylenia]->czytajLiczbe("x") * precyzja);
+            tiltY += (int)(i2c.czujniki[this->indeksCzujnikaNachylenia]->czytajLiczbe("y") * precyzja);
           }
           
           /*
@@ -82,8 +82,7 @@ class Gravity:public program {
       }
 
       void inicjuj() {
-        this->deviceIndexAccelerometer = i2c.znajdzCzujnik("czujnik-nachylenia");
-        
+        this->indeksCzujnikaNachylenia = i2c.znajdzCzujnik("czujnik-nachylenia");
         if (this->version == "3") 
           this->maxY = 95;
         if (this->version == "8") 
@@ -92,10 +91,8 @@ class Gravity:public program {
       }
 
       void rysuj() {
-        if (this->active) {
-          przestrzen & surface = przestrzenie[0];
-          surface.drawCircle(this->x, this->y, this->promien);
-        }
+        if (this->active)
+          przestrzenie[0].drawCircle(this->x, this->y, this->promien);
       }
 
     Gravity() {
