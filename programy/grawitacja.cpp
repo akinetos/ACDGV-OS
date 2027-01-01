@@ -96,10 +96,10 @@ class Gravity:public program {
 
       void rysuj() {
         if (this->active)
-          if (this->odleglosc(this->x, this->y, przestrzenie[0].pointerPositionX, przestrzenie[0].pointerPositionY) < this->promien) {
+          if (this->odleglosc(this->x, this->y, przestrzenie[0].pointerPositionX, przestrzenie[0].pointerPositionY) < this->promien)
             for (int i = this->promien; i>0; i--)
               przestrzenie[0].drawCircle(this->x, this->y, i);
-          } else 
+          else
             przestrzenie[0].drawCircle(this->x, this->y, this->promien);
       }
 
