@@ -90,9 +90,17 @@ class Gravity:public program {
         this->initialised = true;
       }
 
+      int odleglosc(int x1, int y1, int x2, int y2) {
+        return sqrt((x1-x2)*(x1-x2) + (y1-y2)*(y1-y2));
+      }
+
       void rysuj() {
         if (this->active)
-          przestrzenie[0].drawCircle(this->x, this->y, this->promien);
+          if (this->odleglosc(this->x, this->y, przestrzenie[0].pointerPositionX, przestrzenie[0].pointerPositionY) < this->promien) {
+            for (int i = this->promien; i>0; i--)
+              przestrzenie[0].drawCircle(this->x, this->y, i);
+          } else 
+            przestrzenie[0].drawCircle(this->x, this->y, this->promien);
       }
 
     Gravity() {
